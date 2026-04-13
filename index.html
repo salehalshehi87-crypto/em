@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة الموظفين | الهيئة العامة لحماية المستهلك</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="شعار السلطنة.png" type="image/png">
+</head>
+
+<body>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <img src="شعار السلطنة.png" alt="شعار السلطنة" style="width: 100px; margin-bottom: 1rem;">
+                <h2>هيئة حماية المستهلك</h2>
+                <p>نظام إدارة الموظفين</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>اسم المستخدم</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="username" class="form-input" placeholder="أدخل اسم المستخدم" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" class="form-input" placeholder="أدخل كلمة المرور" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">تسجيل الدخول</button>
+                <div id="login-error" class="error-msg hidden">اسم المستخدم أو كلمة المرور غير صحيحة</div>
+            </form>
+            <!-- Credentials Removed for Production Feel -->
+            <p class="text-sm text-center" style="margin-top: 1rem; color: #666;">
+                يرجى تسجيل الدخول للمتابعة
+            </p>
+        </div>
+    </div>
+
+    <!-- App Layout -->
+    <div id="app-layout" class="app-layout hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-text">
+                    <img src="شعار السلطنة.png" style="width: 50px; height: auto;">
+                    <span>لوحة التحكم</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-item active" data-view="dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    <span>الرئيسية</span>
+                </div>
+                <div class="nav-item" data-view="tasks">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>المهام اليومية</span>
+                </div>
+                <div class="nav-item" data-view="certificates">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>الشهادات والدورات</span>
+                </div>
+                <div class="nav-item hidden" id="nav-employees" data-view="employees">
+                    <i class="fa-solid fa-users"></i>
+                    <span>الموظفين</span>
+                </div>
+                <div class="nav-item" data-view="my-profile" id="nav-profile">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>ملفي الشخصي</span>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <img src="" id="user-avatar" alt="User">
+                    <div>
+                        <div id="user-name" class="name"></div>
+                        <div id="user-role" class="role"></div>
+                    </div>
+                </div>
+                <button id="logout-btn" class="btn-icon" title="تسجيل خروج">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1 id="page-title">لوحة التحكم</h1>
+                <div class="header-actions">
+                    <button class="btn-icon"><i class="fa-solid fa-bell"></i></button>
+                </div>
+            </header>
+
+            <div id="view-container" class="content-body">
+                <!-- Dynamic Content Here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="add-user-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة موظف جديد</h3>
+                <button id="close-user-modal" class="btn-plain"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <form id="add-user-form">
+                <input type="hidden" name="id" id="user-id-hidden">
+                <div class="form-group">
+                    <label class="form-label">الاسم الكامل</label>
+                    <input type="text" name="name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">اسم المستخدم</label>
+                    <input type="text" name="username" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">كلمة المرور</label>
+                    <input type="password" name="password" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">الدور الوظيفي</label>
+                    <select name="role" id="new-user-role" class="form-select">
+                        <option value="employee">موظف</option>
+                        <option value="supervisor">مشرف</option>
+                        <option value="admin">مدير عام</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">المشرف المباشر</label>
+                    <select name="supervisorId" id="new-user-supervisor" class="form-select">
+                        <option value="">لا يوجد</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">حفظ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Certificate Modal -->
+    <div id="add-certificate-modal" class="modal hidden">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>إضافة شهادة جديدة</h3>
+                <button id="close-cert-modal" class="btn-plain"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <form id="add-certificate-form" enctype="multipart/form-data">
+                <input type="hidden" name="id" id="cert-id-hidden">
+                <div class="form-group">
+                    <label class="form-label">اسم الشهادة / الدورة</label>
+                    <input type="text" name="certName" class="form-input" placeholder="مثال: دورة إدارة المشاريع" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">جهة الإصدار</label>
+                    <input type="text" name="issuer" class="form-input" placeholder="مثال: جامعة السلطان قابوس" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">تاريخ الحصول</label>
+                    <input type="date" name="dateObtained" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">ملاحظات</label>
+                    <textarea name="notes" class="form-input" style="min-height: 80px; resize: vertical;" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label"><i class="fa-solid fa-file-upload"></i> إرفاق الشهادة (PDF, JPG, PNG)</label>
+                    <div class="file-upload-box">
+                        <input type="file" name="certFile" id="cert-file-input" class="file-input" accept=".pdf,.jpg,.jpeg,.png" />
+                        <label for="cert-file-input" class="file-input-label">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span id="file-name-display">اختر الملف أو اسحبه هنا</span>
+                        </label>
+                    </div>
+                    <small style="color: var(--text-muted); display: block; margin-top: 0.5rem;">الحد الأقصى للملف: 5MB</small>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">حفظ الشهادة</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
